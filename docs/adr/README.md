@@ -57,3 +57,4 @@ Decisions on kairo's side are in kairo's `docs/adr/`.
 | [0046](0046-feedback.md) | Feedback: drafts that improve a line, its checks or `AGENTS.md`, from the items that stopped or were sent back | Accepted (2026-11-16) |
 | [0047](0047-intake.md) | Intake: work items from outside, and stations that wait for outside events | Accepted (2026-11-16) |
 | [0048](0048-json-event-stream.md) | A stream of events as JSON lines: `run -stream-json` | Accepted (2026-11-16) |
+| [0049](0049-harness-by-model.md) | The harness by how the model does: a free hand first, workflows where it struggles (after Freehand) | Accepted (2026-12-10) |
