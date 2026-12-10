@@ -251,6 +251,21 @@ Status: done (2026-11-16; ADR 0044 accepted; chosen by the user). Step 3 of `doc
 - [x] Killed while a review waits for a person or a reviewer works, nothing is asked or run twice (`TestCrashDuringReview`).
 - [x] Checked by hand with a real model: a review by risk, a person sending back, a line stopping itself, a queue. (2026-11-16, `gpt-5.4-mini`: a review by risk passed by the model alone; a second item queued behind it (`lines.wip` 1), started in its turn, sent back by a person with words the agent then followed, and taken on the second review; a line stopped itself after two items in a row, refused a third, told its conversation once, and ran again once restarted. Found and fixed: a flow a line runs that git ignores passed the check before an item started, and failed in its worktree (now: a line's flows must be in HEAD, `TestItemFlowNotInHead`); a line stopped by items that failed as they started told no one; `kairocode line` showed a queued item's worktree as empty.)
 
+## M21–M23 The harness by how the model does (ADR 0049)
+
+Status: not started (ADR 0049 accepted 2026-12-10; the user's direction: take Microsoft's Freehand as the reference, and let workflows make up for a weak model and make a strong one stronger).
+
+- **M21: a free hand first.**
+  - [ ] `agents.harness` (`auto`, `free`, `guided`), decided and recorded by `agent.load` (`TestHarnessRecorded`).
+  - [ ] `free`'s prompt (descriptive, about 200 words) and tools: `bash`, `edit`, `write`, `line` (`TestFreeHarnessTools`).
+  - [ ] The meter after each step: context, tokens, cost, time (`TestMeter`).
+- **M22: the model's own context.**
+  - [ ] `context` and `history.edit`: a new head, messages unchanged (invariant 5); no compaction below the window but a last resort (`TestContextEdit`, `TestCrashContextEdit`).
+- **M23: workflows where the model struggles.**
+  - [ ] The signs read from the record: checks still failing, a step limit, a context that does not fit. They make the next attempt `guided`, and the conversation is told; `/harness free` goes back (`TestGuidedAfterStruggle`).
+  - [ ] The built-in line `guided` (plan, build gated by checks, verify) (`TestGuidedLine`).
+  - [ ] `kairocode bench`: both harnesses on a set of tasks, with score, cost and time.
+
 ## M20 Intake
 
 Status: done (2026-11-26; ADR 0047 accepted; chosen by the user). Step 5 of `docs/factory.md`: work comes in from outside (a schedule, CI, an issue's label) through one idempotent way in, and a station waits for outside events without holding a process.
