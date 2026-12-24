@@ -57,3 +57,4 @@ Decisions on kairo's side are in kairo's `docs/adr/`.
 | [0046](0046-feedback.md) | Feedback: drafts that improve a line, its checks or `AGENTS.md`, from the items that stopped or were sent back | Accepted (2026-11-16) |
 | [0047](0047-intake.md) | Intake: work items from outside, and stations that wait for outside events | Accepted (2026-11-16) |
 | [0048](0048-json-event-stream.md) | A stream of events as JSON lines: `run -stream-json` | Accepted (2026-11-16) |
+| [0050](0050-model-check-and-property-test.md) | Model-check every durability protocol with TLC, and property-test the code against the same properties | Proposed |
